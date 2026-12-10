@@ -70,8 +70,10 @@ body {
   line-height: var(--base-line-height);
   background: var(--base-background);
   color: var(--base-color);
+  min-width: 100vw;
   min-height: 100vh; /* Good browser support */
-  /* Future proof : Be aware of some performance issues with dvh unit
+  /* Future proof : Be aware of some performance and compatibility issues with dvw and dvh unit (Firefox 161)
+  @see - https://caniuse.com/?search=dvh
   @see - https://ishadeed.com/article/new-viewport-units/#:~:text=Be%20careful%20with%20the%20dvh,is%20scrolling%20up%20or%20down.
   Alternaly you can add the micropolyfill and test dvh if it's ok in your project
 
