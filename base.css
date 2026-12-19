@@ -70,7 +70,11 @@ time, mark, audio, video {
   2. Box sizing: set on every element below, not inherited from html
 
   3. Set line height to  `--global-line-height` which works nicely with most font sizes
-  4. Prevent adjustments of font size in mobile browsers (safari/ff) after orientation changes in iOS (https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/).
+  4. Prevent iOS Safari from auto-boosting font size on orientation change (-webkit- only:
+     iOS doesn't tie its own text-size accessibility setting to web content, so this has no
+     a11y cost there - unlike the unprefixed/-moz- versions, which would also override
+     Android's OS-level "font size" accessibility setting in Chrome/Firefox, so they're
+     deliberately left out). https://kilianvalkhof.com/2022/css-html/your-css-reset-needs-text-size-adjust-probably/
   5. Prevent overflow x and polyfill for browsers that don't support clip (safari < 16)
 */
 html{
@@ -80,9 +84,7 @@ html{
   hanging-punctuation: first allow-end last; /* Only Safari */
   word-break: break-word;
 
-  -moz-text-size-adjust: 100%; /* 4 */
   -webkit-text-size-adjust: 100%; /* 4 */
-  text-size-adjust: 100%; /* 4 */
 
   overflow-x: hidden; /* 5 */
   overflow-x: clip; /* 5 */
